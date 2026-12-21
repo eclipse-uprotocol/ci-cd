@@ -51,6 +51,9 @@ runs:
     - name: Run OpenFastTrace
       id: run-oft
       uses: itsallcode/openfasttrace-github-action@67ece5b8baee412cb4b596e46e2a03c76fd006af # v0.6.0
+      env:
+        # Work around openfasttrace-asciidoc-plugin 1.0.0 JRuby JIT use-after-close crash/corruption until fixed upstream
+        JAVA_TOOL_OPTIONS: -Djruby.compile.mode=OFF
       with:
         file-patterns: ${{ inputs.file-patterns }}
         report-filename: ${{ env.TRACING_REPORT_FILE_NAME }}
